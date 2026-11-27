@@ -2,7 +2,7 @@ name: Collect & deploy
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # off the :00/:30 rush, when GitHub delays or drops the most scheduled runs
+    - cron: "37 */6 * * *"   # backup only, in case the Cloudflare Worker (hourly, the real clock) stops; off the :00 rush
   workflow_dispatch:
   push:
     branches: [main]
