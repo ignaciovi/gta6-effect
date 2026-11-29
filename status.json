@@ -1,68 +1,68 @@
 {
  "steam": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:00:27Z",
+  "last_ok": "2026-11-29T01:00:28Z",
   "error": null,
-  "last_run": "2026-11-29T00:00:27Z"
+  "last_run": "2026-11-29T01:00:28Z"
  },
  "trends": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:07Z",
+  "last_ok": "2026-11-29T01:02:24Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:07Z"
+  "last_run": "2026-11-29T01:02:24Z"
  },
  "appstore": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:11Z",
+  "last_ok": "2026-11-29T01:02:26Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:11Z"
+  "last_run": "2026-11-29T01:02:26Z"
  },
  "trending": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:09Z",
+  "last_ok": "2026-11-29T01:02:25Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:09Z"
+  "last_run": "2026-11-29T01:02:25Z"
  },
  "twitch": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:11Z",
+  "last_ok": "2026-11-29T01:02:27Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:11Z"
+  "last_run": "2026-11-29T01:02:27Z"
  },
  "youtube": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:15Z",
+  "last_ok": "2026-11-29T01:02:31Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:15Z"
+  "last_run": "2026-11-29T01:02:31Z"
  },
  "stocks": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:18Z",
+  "last_ok": "2026-11-29T01:02:33Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:18Z"
+  "last_run": "2026-11-29T01:02:33Z"
  },
  "tomtom": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:17Z",
+  "last_ok": "2026-11-29T01:02:32Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:17Z"
+  "last_run": "2026-11-29T01:02:32Z"
  },
  "radar": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:17Z",
+  "last_ok": "2026-11-29T01:02:33Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:17Z"
+  "last_run": "2026-11-29T01:02:33Z"
  },
  "github": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:00:29Z",
+  "last_ok": "2026-11-29T01:00:31Z",
   "error": null,
-  "last_run": "2026-11-29T00:00:29Z"
+  "last_run": "2026-11-29T01:00:31Z"
  },
  "wikiedits": {
   "state": "ok",
-  "last_ok": "2026-11-29T00:02:01Z",
+  "last_ok": "2026-11-29T01:02:00Z",
   "error": null,
-  "last_run": "2026-11-29T00:02:01Z"
+  "last_run": "2026-11-29T01:02:00Z"
  }
 }
