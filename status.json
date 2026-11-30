@@ -1,68 +1,68 @@
 {
  "steam": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:00:37Z",
+  "last_ok": "2026-11-30T16:00:30Z",
   "error": null,
-  "last_run": "2026-11-30T15:00:37Z"
+  "last_run": "2026-11-30T16:00:30Z"
  },
  "trends": {
   "state": "error",
   "last_ok": "2026-11-30T13:01:57Z",
-  "error": "RetryError: HTTPSConnectionPool(host='trends.google.com', port=443): Max retries exceeded with url: /trends/api/widgetdata/multiline?hl=en-US&tz=0&req=%7B%22time%22%3A+%222026-11-23T15%5C%5C%3A02%5C%5C%3A01+2026-11-30T15%5C%5C%3A02%5C%5C%3A01%22%2C+%22resolution%22%3A+%22HOUR%22%2C+%22locale%22%3A+%",
-  "last_run": "2026-11-30T15:02:43Z"
+  "error": "RetryError: HTTPSConnectionPool(host='trends.google.com', port=443): Max retries exceeded with url: /trends/api/widgetdata/multiline?hl=en-US&tz=0&req=%7B%22time%22%3A+%222026-11-11T16%5C%5C%3A00%5C%5C%3A00+2026-11-18T16%5C%5C%3A00%5C%5C%3A00%22%2C+%22resolution%22%3A+%22HOUR%22%2C+%22locale%22%3A+%",
+  "last_run": "2026-11-30T16:03:45Z"
  },
  "appstore": {
-  "state": "ok",
+  "state": "error",
   "last_ok": "2026-11-30T15:02:47Z",
-  "error": null,
-  "last_run": "2026-11-30T15:02:47Z"
+  "error": "ConnectionError: HTTPSConnectionPool(host='rss.marketingtools.apple.com', port=443): Max retries exceeded with url: /api/v2/us/apps/top-free/100/apps.json (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='rss.marketingtools.apple.com', port=443): Read timed out. (read timeout=30)\"))",
+  "last_run": "2026-11-30T16:06:28Z"
  },
  "trending": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:02:45Z",
+  "last_ok": "2026-11-30T16:03:46Z",
   "error": null,
-  "last_run": "2026-11-30T15:02:45Z"
+  "last_run": "2026-11-30T16:03:46Z"
  },
  "twitch": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:02:48Z",
+  "last_ok": "2026-11-30T16:06:29Z",
   "error": null,
-  "last_run": "2026-11-30T15:02:48Z"
+  "last_run": "2026-11-30T16:06:29Z"
  },
  "youtube": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:03:00Z",
+  "last_ok": "2026-11-30T16:06:35Z",
   "error": null,
-  "last_run": "2026-11-30T15:03:00Z"
+  "last_run": "2026-11-30T16:06:35Z"
  },
  "stocks": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:03:02Z",
+  "last_ok": "2026-11-30T16:06:37Z",
   "error": null,
-  "last_run": "2026-11-30T15:03:02Z"
+  "last_run": "2026-11-30T16:06:37Z"
  },
  "tomtom": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:03:00Z",
+  "last_ok": "2026-11-30T16:06:36Z",
   "error": null,
-  "last_run": "2026-11-30T15:03:00Z"
+  "last_run": "2026-11-30T16:06:36Z"
  },
  "radar": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:03:01Z",
+  "last_ok": "2026-11-30T16:06:37Z",
   "error": null,
-  "last_run": "2026-11-30T15:03:01Z"
+  "last_run": "2026-11-30T16:06:37Z"
  },
  "github": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:00:41Z",
+  "last_ok": "2026-11-30T16:00:38Z",
   "error": null,
-  "last_run": "2026-11-30T15:00:41Z"
+  "last_run": "2026-11-30T16:00:38Z"
  },
  "wikiedits": {
   "state": "ok",
-  "last_ok": "2026-11-30T15:02:00Z",
+  "last_ok": "2026-11-30T16:02:03Z",
   "error": null,
-  "last_run": "2026-11-30T15:02:00Z"
+  "last_run": "2026-11-30T16:02:03Z"
  }
 }
