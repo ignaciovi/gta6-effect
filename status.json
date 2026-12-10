@@ -1,68 +1,68 @@
 {
  "steam": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:00:29Z",
+  "last_ok": "2026-12-10T07:00:29Z",
   "error": null,
-  "last_run": "2026-12-10T06:00:29Z"
+  "last_run": "2026-12-10T07:00:29Z"
  },
  "trends": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:35Z",
+  "last_ok": "2026-12-10T07:01:14Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:35Z"
+  "last_run": "2026-12-10T07:01:14Z"
  },
  "appstore": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:37Z",
+  "last_ok": "2026-12-10T07:01:18Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:37Z"
+  "last_run": "2026-12-10T07:01:18Z"
  },
  "trending": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:36Z",
+  "last_ok": "2026-12-10T07:01:17Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:36Z"
+  "last_run": "2026-12-10T07:01:17Z"
  },
  "twitch": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:38Z",
+  "last_ok": "2026-12-10T07:01:18Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:38Z"
+  "last_run": "2026-12-10T07:01:18Z"
  },
  "youtube": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:44Z",
+  "last_ok": "2026-12-10T07:01:23Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:44Z"
+  "last_run": "2026-12-10T07:01:23Z"
  },
  "stocks": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:46Z",
+  "last_ok": "2026-12-10T07:01:29Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:46Z"
+  "last_run": "2026-12-10T07:01:29Z"
  },
  "tomtom": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:03:44Z",
+  "last_ok": "2026-12-10T07:01:24Z",
   "error": null,
-  "last_run": "2026-12-10T06:03:44Z"
+  "last_run": "2026-12-10T07:01:24Z"
  },
  "radar": {
   "state": "error",
   "last_ok": "2026-12-02T00:02:27Z",
-  "error": "HTTPError: 400 Client Error: Bad Request for url: https://api.cloudflare.com/client/v4/radar/netflows/timeseries?location=US&dateStart=2026-11-01T00%3A00%3A00Z&dateEnd=2026-12-10T06%3A00%3A00Z&aggInterval=1h&normalization=MIN0_MAX&format=json",
-  "last_run": "2026-12-10T06:03:45Z"
+  "error": "HTTPError: 400 Client Error: Bad Request for url: https://api.cloudflare.com/client/v4/radar/netflows/timeseries?location=US&dateStart=2026-11-01T00%3A00%3A00Z&dateEnd=2026-12-10T07%3A00%3A00Z&aggInterval=1h&normalization=MIN0_MAX&format=json",
+  "last_run": "2026-12-10T07:01:28Z"
  },
  "github": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:00:32Z",
+  "last_ok": "2026-12-10T07:00:32Z",
   "error": null,
-  "last_run": "2026-12-10T06:00:32Z"
+  "last_run": "2026-12-10T07:00:32Z"
  },
  "wikiedits": {
   "state": "ok",
-  "last_ok": "2026-12-10T06:02:02Z",
+  "last_ok": "2026-12-10T07:01:08Z",
   "error": null,
-  "last_run": "2026-12-10T06:02:02Z"
+  "last_run": "2026-12-10T07:01:08Z"
  }
 }
