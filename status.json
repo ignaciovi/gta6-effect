@@ -1,68 +1,68 @@
 {
  "steam": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:14:45Z",
+  "last_ok": "2026-12-17T00:00:38Z",
   "error": null,
-  "last_run": "2026-12-16T23:14:45Z"
+  "last_run": "2026-12-17T00:00:38Z"
  },
  "trends": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:02:11Z",
+  "last_ok": "2026-12-17T00:02:14Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:04Z"
+  "last_run": "2026-12-17T00:02:14Z"
  },
  "appstore": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:16:06Z",
+  "last_ok": "2026-12-17T00:02:16Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:06Z"
+  "last_run": "2026-12-17T00:02:16Z"
  },
  "trending": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:16:06Z",
+  "last_ok": "2026-12-17T00:02:15Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:06Z"
+  "last_run": "2026-12-17T00:02:15Z"
  },
  "twitch": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:16:07Z",
+  "last_ok": "2026-12-17T00:02:16Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:07Z"
+  "last_run": "2026-12-17T00:02:16Z"
  },
  "youtube": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:16:11Z",
+  "last_ok": "2026-12-17T00:02:20Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:11Z"
+  "last_run": "2026-12-17T00:02:20Z"
  },
  "stocks": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:18:59Z",
+  "last_ok": "2026-12-17T00:05:26Z",
   "error": null,
-  "last_run": "2026-12-16T23:18:59Z"
+  "last_run": "2026-12-17T00:05:26Z"
  },
  "tomtom": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:16:11Z",
+  "last_ok": "2026-12-17T00:02:21Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:11Z"
+  "last_run": "2026-12-17T00:02:21Z"
  },
  "radar": {
   "state": "error",
   "last_ok": "2026-12-02T00:02:27Z",
-  "error": "RetryError: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Max retries exceeded with url: /client/v4/radar/netflows/timeseries?location=US&dateStart=2026-11-01T00%3A00%3A00Z&dateEnd=2026-12-16T23%3A00%3A00Z&aggInterval=1h&normalization=MIN0_MAX&format=json (Caused by ResponseError('too ma",
-  "last_run": "2026-12-16T23:18:59Z"
+  "error": "RetryError: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Max retries exceeded with url: /client/v4/radar/netflows/timeseries?location=US&dateStart=2026-11-01T00%3A00%3A00Z&dateEnd=2026-12-17T00%3A00%3A00Z&aggInterval=1h&normalization=MIN0_MAX&format=json (Caused by ResponseError('too ma",
+  "last_run": "2026-12-17T00:05:25Z"
  },
  "github": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:14:47Z",
+  "last_ok": "2026-12-17T00:00:41Z",
   "error": null,
-  "last_run": "2026-12-16T23:14:47Z"
+  "last_run": "2026-12-17T00:00:41Z"
  },
  "wikiedits": {
   "state": "ok",
-  "last_ok": "2026-12-16T23:16:04Z",
+  "last_ok": "2026-12-17T00:02:01Z",
   "error": null,
-  "last_run": "2026-12-16T23:16:04Z"
+  "last_run": "2026-12-17T00:02:01Z"
  }
 }
