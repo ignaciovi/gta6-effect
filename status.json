@@ -1,68 +1,68 @@
 {
  "steam": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:00:29Z",
+  "last_ok": "2026-12-17T21:10:14Z",
   "error": null,
-  "last_run": "2026-12-17T21:00:29Z"
+  "last_run": "2026-12-17T21:10:14Z"
  },
  "trends": {
   "state": "ok",
   "last_ok": "2026-12-17T21:03:07Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:07Z"
+  "last_run": "2026-12-17T21:13:02Z"
  },
  "appstore": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:09Z",
+  "last_ok": "2026-12-17T21:13:04Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:09Z"
+  "last_run": "2026-12-17T21:13:04Z"
  },
  "trending": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:08Z",
+  "last_ok": "2026-12-17T21:13:03Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:08Z"
+  "last_run": "2026-12-17T21:13:03Z"
  },
  "twitch": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:09Z",
+  "last_ok": "2026-12-17T21:13:04Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:09Z"
+  "last_run": "2026-12-17T21:13:04Z"
  },
  "youtube": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:14Z",
+  "last_ok": "2026-12-17T21:13:09Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:14Z"
+  "last_run": "2026-12-17T21:13:09Z"
  },
  "stocks": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:16Z",
+  "last_ok": "2026-12-17T21:13:10Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:16Z"
+  "last_run": "2026-12-17T21:13:10Z"
  },
  "tomtom": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:14Z",
+  "last_ok": "2026-12-17T21:13:09Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:14Z"
+  "last_run": "2026-12-17T21:13:09Z"
  },
  "radar": {
   "state": "error",
   "last_ok": "2026-12-02T00:02:27Z",
   "error": "HTTPError: 400 Client Error: Bad Request for url: https://api.cloudflare.com/client/v4/radar/netflows/timeseries?location=US&dateStart=2026-11-01T00%3A00%3A00Z&dateEnd=2026-12-17T21%3A00%3A00Z&aggInterval=1h&normalization=MIN0_MAX&format=json",
-  "last_run": "2026-12-17T21:03:15Z"
+  "last_run": "2026-12-17T21:13:10Z"
  },
  "github": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:00:31Z",
+  "last_ok": "2026-12-17T21:10:16Z",
   "error": null,
-  "last_run": "2026-12-17T21:00:31Z"
+  "last_run": "2026-12-17T21:10:16Z"
  },
  "wikiedits": {
   "state": "ok",
-  "last_ok": "2026-12-17T21:03:01Z",
+  "last_ok": "2026-12-17T21:13:02Z",
   "error": null,
-  "last_run": "2026-12-17T21:03:01Z"
+  "last_run": "2026-12-17T21:13:02Z"
  }
 }
