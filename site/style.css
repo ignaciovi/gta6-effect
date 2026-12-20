@@ -278,8 +278,9 @@ main section, .busted { scroll-margin-top: var(--bar-h, 56px); }
 .verdict-banner {
   --outcome: var(--neon-orange);
   display: flex; gap: 14px 20px; align-items: center; flex-wrap: wrap; margin: 0 0 18px; padding: 14px 18px;
-  border: 1px solid var(--hair); border-left: 5px solid var(--outcome); border-radius: var(--radius);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--outcome) 16%, var(--surface)) 0%, var(--surface) 55%);
+  /* a full rectangle in the outcome colour, with the panel tinted slightly by it */
+  border: 1.5px solid color-mix(in srgb, var(--outcome) 70%, transparent); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--outcome) 9%, var(--surface));
 }
 .verdict-banner.yes { --outcome: var(--neon-teal); }
 .verdict-banner.no { --outcome: var(--neon-pink); }
