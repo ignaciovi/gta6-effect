@@ -274,17 +274,25 @@ section.has-cash { position: relative; }
 @media (prefers-reduced-motion: reduce) { .cash-pickup, .cash-spin, .cash-pop { animation: none; } }
 main section, .busted { scroll-margin-top: var(--bar-h, 56px); }
 
-/* ---------- verdicts (a short list per section, between the hypothesis and the charts) ---------- */
-.verdict-list { list-style: none; margin: -6px 0 18px; padding: 0; max-width: 820px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.verdict-list li { padding: 4px 0; }
-.verdict-list b { color: var(--ink); font-weight: 600; }
-.verdict-tag {
-  display: inline-block; margin-right: 6px; padding: 1px 7px 0; font: 400 12px/1.4 var(--display);
-  text-transform: uppercase; letter-spacing: .04em; color: #1a0716; transform: skewX(-12deg); vertical-align: 1px;
+/* ---------- verdict banner (one per section, between the hypothesis and the charts) ---------- */
+.verdict-banner {
+  --outcome: var(--neon-orange);
+  display: flex; gap: 14px 20px; align-items: center; flex-wrap: wrap; margin: 0 0 18px; padding: 14px 18px;
+  border: 1px solid var(--hair); border-left: 5px solid var(--outcome); border-radius: var(--radius);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--outcome) 16%, var(--surface)) 0%, var(--surface) 55%);
 }
-.verdict-tag.yes { background: var(--neon-teal); }
-.verdict-tag.no { background: var(--neon-pink); }
-.verdict-tag.mixed { background: var(--neon-orange); }
+.verdict-banner.yes { --outcome: var(--neon-teal); }
+.verdict-banner.no { --outcome: var(--neon-pink); }
+.verdict-head { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: none; }
+.verdict-label { font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.verdict-tag {
+  display: inline-block; padding: 3px 12px 2px; font: 400 20px/1.2 var(--display);
+  text-transform: uppercase; letter-spacing: .04em; color: #1a0716; background: var(--outcome); transform: skewX(-12deg);
+}
+.verdict-tag.yes { --outcome: var(--neon-teal); }
+.verdict-tag.no { --outcome: var(--neon-pink); }
+.verdict-text { margin: 0; flex: 1 1 420px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.verdict-text b { color: var(--ink); }
 .verdict-method { font-size: 13px; margin-top: 14px; }
 
 /* ---------- how it's built ---------- */
