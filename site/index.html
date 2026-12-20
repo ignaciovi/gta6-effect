@@ -70,13 +70,13 @@
   </section>
   <section id="build">
     <h2>How it’s built</h2>
-    <p class="section-sub">A small data pipeline that ran unattended every hour for a month, and a page with no frameworks and no chart library.</p>
+    <p class="section-sub">A small data pipeline that ran unattended every hour for a month, and a page with no frameworks and no chart library. I designed it and built it with AI coding tools.</p>
     <ol class="pipeline">
       <li><b>11 public sources</b><span>Twitch, YouTube Data API, Steam, Google Trends and Trending Now, GitHub, Wikipedia, App Store, TomTom, Cloudflare Radar, Yahoo Finance.</span></li>
       <li><b>Python collector</b><span>One module per source, each returning time series. A failing API is recorded in a health file and never stops the others.</span></li>
       <li><b>Hourly schedule</b><span>GitHub Actions, started by a Cloudflare Worker cron after GitHub’s own scheduler silently dropped hours of runs.</span></li>
       <li><b>Git as the database</b><span>JSON time series committed to a <code>data</code> branch: about 1,200 hourly snapshots, each one versioned and diffable.</span></li>
-      <li><b>Static page</b><span>Vanilla JavaScript on GitHub Pages. No build step; every chart is SVG drawn by hand.</span></li>
+      <li><b>Static page</b><span>Vanilla JavaScript on GitHub Pages. No build step and no chart library: the charts are plain SVG generated in the browser.</span></li>
     </ol>
     <div class="grid build-notes">
       <article class="card"><p class="label">Fair baselines</p><p class="note">Traffic, searches and pull requests swing a lot between 3 AM and 3 PM, and between weekdays and weekends. “Normal” is the average at the same US-Eastern hour on pre-launch days of the same type, so daily rhythms cancel out.</p></article>
