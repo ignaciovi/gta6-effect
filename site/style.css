@@ -274,13 +274,20 @@ section.has-cash { position: relative; }
 @media (prefers-reduced-motion: reduce) { .cash-pickup, .cash-spin, .cash-pop { animation: none; } }
 main section, .busted { scroll-margin-top: var(--bar-h, 56px); }
 
-/* ---------- verdict ---------- */
-.verdict-lead { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 760px; margin: 10px 0 20px; }
-.verdict-lead strong { color: var(--ink); }
-.verdict-card .value { margin: 4px 0 0; }
-.verdict-card .label { margin-top: 2px; }
+/* ---------- verdicts (one row per section, between the hypothesis and the charts) ---------- */
+.verdict-row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0 0 16px; }
+.verdict-card {
+  background: var(--surface-2); border: 1px solid var(--hair); border-left: 4px solid var(--outcome, var(--hair));
+  border-radius: var(--radius); padding: 12px 14px; min-width: 0;
+}
+.verdict-card:has(.yes) { --outcome: var(--neon-teal); }
+.verdict-card:has(.no) { --outcome: var(--neon-pink); }
+.verdict-card:has(.mixed) { --outcome: var(--neon-orange); }
+.verdict-card .label { margin: 0; }
+.verdict-card .value { margin: 2px 0 0; font-size: 28px; }
+.verdict-card .note { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
 .verdict-tag {
-  display: inline-block; margin: 0 0 10px; padding: 3px 10px 2px; font: 400 15px/1.2 var(--display);
+  display: inline-block; margin: 0 0 8px; padding: 3px 10px 2px; font: 400 14px/1.2 var(--display);
   text-transform: uppercase; letter-spacing: .04em; color: #1a0716; transform: skewX(-12deg);
 }
 .verdict-tag.yes { background: var(--neon-teal); }

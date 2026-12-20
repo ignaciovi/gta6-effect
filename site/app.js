@@ -478,7 +478,7 @@ function renderPlayers() {
   sec.append(card({ title: "Steam users online (global)", headline: "{v} people were online on Steam when tracking ended. Did PC gaming dip as players switched to consoles?", pts: series("steam", "logged_in"), sense: -1, name: "Logged in",
     note: "If players switch to their PS5 or Xbox, Steam should dip." }));
   sec.append(card({ title: "GTA V players on Steam", headline: "{v} people were still playing GTA V on Steam when tracking ended", pts: series("steam", "gtav_players"), sense: -1, name: "Concurrent players", color: C.cyan,
-    note: "Did the old game empty out? It didn’t: see the verdict above." }));
+    note: "Did the old game empty out? It didn’t: see the verdict above the charts." }));
 }
 
 function renderMarket() {
@@ -573,8 +573,8 @@ load();
 // Original artwork in the open-world-radar style, not a copy of any game's map or HUD.
 function initRadar() {
   const targets = [...document.querySelectorAll("main section"), document.querySelector(".busted")].filter(Boolean);
-  const kinds = ["verdict", "work", "tv", "pad", "cash", "build", "cops"];
-  const names = ["The verdict", "Productivity", "Attention share", "Players", "Money", "How it’s built", "Busted"];
+  const kinds = ["work", "tv", "pad", "cash", "build", "cops"];
+  const names = ["Productivity", "Attention share", "Players", "Money", "How it’s built", "Busted"];
   targets.forEach((t, i) => { if (!t.id) t.id = "s-" + names[i].toLowerCase().replace(/\W+/g, "-"); });
   const S = (tag, a, ...kids) => { const n = svgEl(tag, a); kids.forEach(k => n.append(k)); return n; };
   const svg = S("svg", { viewBox: "0 0 100 100", class: "radar-svg" });
@@ -601,7 +601,6 @@ function initRadar() {
     tv: () => [S("rect", { x: -2.6, y: -1.6, width: 5.2, height: 3.6, rx: .6, fill: "#3fd0e0" }), S("path", { d: "M-1.2 -1.6 l-1 -1.3 M1.2 -1.6 l1 -1.3", stroke: "#3fd0e0", "stroke-width": .6 })],
     pad: () => [S("rect", { x: -2.8, y: -1.4, width: 5.6, height: 2.9, rx: 1.4, fill: "#ff6aa8" }), S("circle", { cx: -1.3, cy: 0, r: .5, fill: "#12081f" }), S("circle", { cx: 1.3, cy: 0, r: .5, fill: "#12081f" })],
     cash: () => { const t = S("text", { x: 0, y: 2.2, "text-anchor": "middle", class: "radar-cash" }); t.textContent = "$"; return [t]; },
-    verdict: () => [S("path", { d: "M-2.2 .1 l1.5 1.6 3-3.3", fill: "none", stroke: "#3ff0dc", "stroke-width": 1, "stroke-linecap": "round", "stroke-linejoin": "round" })],
     build: () => [S("path", { d: "M-1 -2 l-1.8 2 1.8 2 M1 -2 l1.8 2 -1.8 2", fill: "none", stroke: "#ffa24a", "stroke-width": .8, "stroke-linecap": "round", "stroke-linejoin": "round" })],
     cops: () => [S("path", { d: "M0 -3 l.9 2 2.1.2 -1.6 1.4 .5 2.1 -1.9 -1.1 -1.9 1.1 .5 -2.1 -1.6 -1.4 2.1 -.2z", class: "radar-cops" })],
   };
