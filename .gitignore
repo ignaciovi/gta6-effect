@@ -2,7 +2,6 @@
 .venv/
 __pycache__/
 *.pyc
-site/data
 .DS_Store
-data/
+/data/
 TODO.md

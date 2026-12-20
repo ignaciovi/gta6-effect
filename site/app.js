@@ -1,5 +1,5 @@
 // The GTA VI Effect: frontend. No build step, no dependencies.
-const SOURCES = ["steam", "github", "wikiedits", "trends", "trending", "appstore", "twitch", "youtube", "tomtom", "radar", "stocks", "twitch_vod", "meta", "status"];
+const SOURCES = ["steam", "github", "wikiedits", "trends", "trending", "appstore", "twitch", "youtube", "tomtom", "radar", "stocks", "twitch_vod", "meta"];
 const DATA_URL = "data/";
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const C = { pink: "#f0428c", cyan: "#1aa5b8", orange: "#d9771f", base: "#8a7a9e", grid: "#34244b", surface: "#1c1030" };
@@ -14,7 +14,11 @@ const HISTORY_START = Date.parse("2026-11-01T00:00:00Z");
 // Cloudflare timer made runs reliable; their charts start here so they have no big gaps.
 const CONTINUOUS_SINCE = Date.parse("2026-11-16T15:30:00Z");
 const continuous = pts => pts.filter(p => p[0] >= CONTINUOUS_SINCE);
-const rangeStart = () => RANGE_DAYS ? Date.now() - RANGE_DAYS * DAY : HISTORY_START;
+// The tracker is archived: collection stopped and the page always shows the world as of
+// this moment, so "now", ranges and the launch clock are all pinned here.
+const FROZEN_AT = Date.parse("2026-12-01T00:00:00Z");
+const now = () => FROZEN_AT;
+const rangeStart = () => RANGE_DAYS ? now() - RANGE_DAYS * DAY : HISTORY_START;
 
 // ---------- utils ----------
 const $ = (s, el = document) => el.querySelector(s);
@@ -64,7 +68,7 @@ function sumSeries(list) {
 // Baseline: mean at the same US-Eastern hour on pre-launch days of the same type.
 function baselineFn(pts) {
   // exclude the last 20h so 'now' is compared with earlier days, never itself
-  const cutoff = Math.min(LAUNCH, Date.now() - 20 * HOUR);
+  const cutoff = Math.min(LAUNCH, now() - 20 * HOUR);
   const buckets = new Map();
   for (const [t, v] of pts) {
     if (t >= cutoff) continue;
@@ -79,7 +83,7 @@ function baselineFn(pts) {
 
 function latest(pts, maxAgeH = 8) {
   const p = pts[pts.length - 1];
-  return p && Date.now() - p[0] < maxAgeH * HOUR ? p : null;
+  return p && now() - p[0] < maxAgeH * HOUR ? p : null;
 }
 
 // Relative deviation of the latest point from its baseline.
@@ -132,13 +136,13 @@ function stitchEarly(hourly, early) {
 // ---------- chart ----------
 function lineChart({ main, name, color = C.pink, showBaseline = true, yFmt = compact, step = false, sessions = false, context = [], others = [], invert = false, relative = false }) {
   const W = Math.max(260, Math.round(CHART_W)), H = 150, M = { l: 44, r: 10, t: 10, b: 22 };
-  const now = Date.now();
+  const tNow = now();
   let x0 = rangeStart();
   const pts = inRange(main, sessions);
   const ctx = sessions ? [] : context.filter(p => p[0] >= rangeStart());
   const svg = svgEl("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, tabindex: "0", role: "img", "aria-label": `${name}, ${RANGE_DAYS ? RANGE_DAYS + " day" : "since November 1st 2026"} chart` });
   if (pts.length < 2) {
-    const t = svgEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle" }); t.textContent = "Collecting data: next point within 30 min"; svg.append(t);
+    const t = svgEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle" }); t.textContent = "Not enough data in this range"; svg.append(t);
     return svg;
   }
   // Short history (e.g. a snapshot metric tracked for a few hours): zoom the x-axis to
@@ -147,7 +151,7 @@ function lineChart({ main, name, color = C.pink, showBaseline = true, yFmt = com
   const first = Math.min(pts[0][0], ctx.length ? ctx[0][0] : Infinity);
   const fit = !sessions && first > x0 + 2 * HOUR;
   const zoomed = fit && RANGE_DAYS > 0;
-  if (fit) x0 = first - Math.max(HOUR / 2, (now - first) * 0.04);
+  if (fit) x0 = first - Math.max(HOUR / 2, (tNow - first) * 0.04);
   const bf = baselineFn(main);
   const base = showBaseline ? pts.map(([t]) => [t, bf(t)]).filter(p => p[1] != null) : [];
   const oth = others.map(o => ({ ...o, pts: inRange(o.pts, sessions) }));
@@ -155,7 +159,7 @@ function lineChart({ main, name, color = C.pink, showBaseline = true, yFmt = com
   let lo = Math.min(...ys), hi = Math.max(...ys);
   const pad = (hi - lo) * 0.1 || Math.abs(hi) * 0.1 || 1; lo -= pad; hi += pad;
   if (lo < 0 && Math.min(...ys) >= 0) lo = 0;
-  const x1 = Math.max(now, pts[pts.length - 1][0]);
+  const x1 = Math.max(tNow, pts[pts.length - 1][0]);
   // sessions: space points by trading time (closed hours collapsed); otherwise by clock time
   const firstIdx = t => { const i = pts.findIndex(p => p[0] >= t); return i < 0 ? pts.length - 1 : i; };
   const X = sessions
@@ -233,7 +237,7 @@ function lineChart({ main, name, color = C.pink, showBaseline = true, yFmt = com
   svg.append(svgEl("ellipse", { cx: X(last[0]), cy: Y(last[1]), rx: 4.5, ry: 4.5, fill: color, stroke: C.surface, "stroke-width": 2, class: "enddot" }));
 
   if (zoomed) {
-    const span = (now - pts[0][0]) / HOUR;
+    const span = (tNow - pts[0][0]) / HOUR;
     svg.dataset.zoomNote = `Showing all ${span < 48 ? Math.max(1, Math.round(span)) + "h" : Math.round(span / 24) + " days"} tracked so far: the selected range isn't reached yet.`;
   }
   // hover layer
@@ -373,7 +377,7 @@ function card({ icon, title, headline, pts, fmt = compact, sense = 1, note, wide
   if (note) c.append(el("p", { class: "note" }, note));
   if (stale) c.append(el("p", { class: "note since" }, `Last updated ${fmtTime(p[0])}.`));
   const first = pts?.[0]?.[0];
-  if (snapshot && chart && first && Date.now() - first < Math.min(RANGE_DAYS || 3, 3) * DAY)
+  if (snapshot && chart && first && now() - first < Math.min(RANGE_DAYS || 3, 3) * DAY)
     c.append(el("p", { class: "note since" }, `No public archive exists for this metric: tracking since ${fmtTime(first)}, so history builds up from here.`));
   return c;
 }
@@ -488,9 +492,9 @@ function renderMarket() {
 
 // ---------- hero ----------
 function renderClock() {
-  const d = LAUNCH - Date.now(), a = Math.abs(d);
+  const d = LAUNCH - now(), a = Math.abs(d);
   const days = Math.floor(a / DAY), h = Math.floor(a % DAY / HOUR), m = Math.floor(a % HOUR / 60e3), s = Math.floor(a % 60e3 / 1e3);
-  $("#clock-label").textContent = d > 0 ? "Launch countdown" : "Time since launch";
+  $("#clock-label").textContent = d > 0 ? "Launch countdown" : "Tracking stopped at";
   $("#clock").textContent = (d > 0 ? "" : "T+ ") + (days ? `${days}d ` : "") + `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
   $("#launch-local").textContent = "Launch: " + new Date(LAUNCH).toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 }
@@ -508,11 +512,7 @@ function renderAll() {
   for (const f of [renderWork, renderAttention, renderPlayers, renderMarket]) {
     try { f(); } catch (e) { console.error(f.name, e); }
   }
-  const gen = DATA.meta?.generated;
-  $("#updated").textContent = gen ? `Updated ${new Date(gen).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} ${tz(gen)}` : "";
-  const st = DATA.status || {};
-  const ok = Object.values(st).filter(x => x.state === "ok").length;
-  $("#status-line").textContent = Object.keys(st).length ? `Sources healthy: ${ok}/${Object.keys(st).length}` : "";
+  $("#updated").textContent = `Archived · data until ${new Date(FROZEN_AT).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} ${tz(FROZEN_AT)}`;
 }
 
 // A browser can pair a cached old index.html with the new app.js (the server ignores ?v=),
@@ -568,8 +568,8 @@ function addWantedStars() {
 }
 addWantedStars();
 let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => DATA.meta && renderAll(), 200); });
-renderClock(); setInterval(renderClock, 1000);
-load(); setInterval(load, 5 * 60e3);
+renderClock();
+load();
 
 // Radar minimap (top right): the page drawn as a small coastal town. Each section is
 // a blip; the arrow tracks the scroll position and faces the scroll direction.
