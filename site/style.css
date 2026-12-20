@@ -311,6 +311,3 @@ main section, .busted { scroll-margin-top: var(--bar-h, 56px); }
   }
 }
 .pipeline code { font-size: 12px; color: var(--ink-2); }
-.build-link { margin: 18px 0 0; }
-.build-link a { color: var(--neon-teal); font-weight: 600; text-decoration: none; }
-.build-link a:hover { text-decoration: underline; }
