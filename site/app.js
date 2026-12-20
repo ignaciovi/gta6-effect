@@ -1,5 +1,5 @@
 // The GTA VI Effect: frontend. No build step, no dependencies.
-const SOURCES = ["steam", "github", "wikiedits", "trends", "trending", "appstore", "twitch", "youtube", "tomtom", "radar", "stocks", "twitch_vod", "meta"];
+const SOURCES = ["steam", "github", "trends", "trending", "twitch", "youtube", "radar", "stocks", "meta"];
 const DATA_URL = "data/";
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const C = { pink: "#f0428c", cyan: "#1aa5b8", orange: "#d9771f", base: "#8a7a9e", grid: "#34244b", surface: "#1c1030" };
@@ -404,11 +404,6 @@ function renderAttention() {
     extra: tw?.meta?.top_gta6_streams_global?.length ? list(tw.meta.top_gta6_streams_global.map(s => [(s.playing ? "🎮 " : "💬 ") + s.user, compact(s.viewers), "viewers"])) : null,
     note: "🎮 playing GTA VI · 💬 mentions it in the title." }));
 
-  // Reconstructed from past broadcasts: its own chart, never spliced into the live metric.
-  const vod = DATA.twitch_vod, liveN = new Map(series("twitch_vod", "panel_live").map(([t, n]) => [t, n]));
-  const est = series("twitch_vod", "panel_gta_share").filter(([t]) => (liveN.get(t) || 0) >= 100);
-  // Estimated big-streamer share (data/twitch_vod.json) is still refreshed every 6h but hidden for now.
-
   const slots = tr?.meta?.slots || 100, nowHits = latest(series("trending", "world_gta6_items"), 8)?.[1];
   const items = tr?.meta?.gta6_items || [];
   sec.append(card({ icon: "google", snapshot: true, title: "GTA VI in Google Trending Now (10 countries)", headline: "{v} trending Google searches in 10 countries were about GTA VI when tracking ended", pts: continuous(series("trending", "world_slot_share")), fmt: v => pct(v, 0),
@@ -430,14 +425,12 @@ function renderWork() {
   const sec = $("#sec-work"); sec.replaceChildren();
   sec.append(card({ title: "GitHub pull requests opened / hour", headline: "{v} GitHub pull requests were opened in the final hour tracked", pts: series("github", "prs_per_hour"), sense: -1, name: "PRs per hour", step: true, maxAgeH: 4,
     note: "A pull request is a developer submitting a piece of finished code on GitHub, where most of the world’s software is built. Fewer per hour means less code being shipped." }));
-  // Wikipedia edits are still collected (data/wikiedits.json) but hidden from the page.
   const sickTerms = ["call in sick", "sick day"];
   const sick = sumSeries(sickTerms.map(k => series("trends", `sick:${k}`)));
   const sickAll = stitchEarly(sick, sumSeries(sickTerms.map(k => series("trends", `sick:${k}:early`))));
   sec.append(card({ title: "US searches: “call in sick” + “sick day”", headline: "Searches for calling in sick were {v} normal in the final hour tracked", relative: true, pts: sickAll, sense: 1, name: "Searches", color: C.orange, maxAgeH: 4,
     note: "Compared with the same hour on normal days (weekday vs weekday). Google Trends only gives relative interest, not search counts. Older weeks are stitched from overlapping 7-day windows, so their scale is approximate." }));
   // Commuting and internet use (formerly "Roads & wires")
-  // Freeway congestion (TomTom) is still collected (data/tomtom.json) but hidden for now.
   sec.append(card({ title: "US internet traffic (Cloudflare)", headline: "US internet traffic ended at {v} of its November range", pts: series("radar", "us_netflows"), sense: 1, fmt: v => pct(v * 100, 0), name: "Traffic (normalised)", color: C.cyan, maxAgeH: 6,
     note: "Normalised volume of US network traffic." }));
   // Food searches (formerly the "Food delivery" section)
@@ -446,7 +439,6 @@ function renderWork() {
   const foodAll = stitchEarly(food, sumSeries(terms.map(k => series("trends", `food:${k}:early`))));
   sec.append(card({ headline: "Searches for food were {v} normal in the final hour tracked", relative: true, title: "US ordering-intent searches", pts: foodAll, sense: 1, name: "Searches", color: C.orange, maxAgeH: 4,
     note: `Google Trends for ${terms.map(t => `\u201c${t}\u201d`).join(", ")}: what people type when they're about to order. Compared with the same hour on normal days; Google gives relative interest only, not counts.` }));
-  // Delivery-app App Store ranks (data/appstore.json) are still collected but hidden for now.
 }
 
 

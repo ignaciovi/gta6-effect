@@ -72,7 +72,7 @@
     <h2>How it’s built</h2>
     <p class="section-sub">A small data pipeline that ran unattended every hour for a month, and a page with no frameworks and no chart library. I designed it and built it with AI coding tools.</p>
     <ol class="pipeline">
-      <li><b>11 public sources</b><span>Twitch, YouTube Data API, Steam, Google Trends and Trending Now, GitHub, Wikipedia, App Store, TomTom, Cloudflare Radar, Yahoo Finance.</span></li>
+      <li><b>8 public sources</b><span>Twitch, YouTube Data API, Steam, Google Trends and Trending Now, GitHub, Cloudflare Radar, Yahoo Finance.</span></li>
       <li><b>Python collector</b><span>One module per source, each returning time series. A failing API is recorded in a health file and never stops the others.</span></li>
       <li><b>Hourly schedule</b><span>GitHub Actions, started by a Cloudflare Worker cron after GitHub’s own scheduler silently dropped hours of runs.</span></li>
       <li><b>Git as the database</b><span>JSON time series committed to a <code>data</code> branch: about 1,200 hourly snapshots, each one versioned and diffable.</span></li>
@@ -81,7 +81,7 @@
     <div class="grid build-notes">
       <article class="card"><p class="label">Fair baselines</p><p class="note">Traffic, searches and pull requests swing a lot between 3 AM and 3 PM, and between weekdays and weekends. “Normal” is the average at the same US-Eastern hour on pre-launch days of the same type, so daily rhythms cancel out.</p></article>
       <article class="card"><p class="label">Stitching Google Trends</p><p class="note">Google only returns a 7-day window per request, rescaled 0–100 every time. Older weeks are rescaled onto the current one using the hours they share, then joined into one series.</p></article>
-      <article class="card"><p class="label">Backfill and late data</p><p class="note">GitHub and Wikipedia history was rebuilt back to Nov 1 in 6-hour chunks. GitHub’s search index lags, so each run re-queried the last 3 hours and overwrote them. Sources that rescale their whole window replace it; the rest merge by timestamp.</p></article>
+      <article class="card"><p class="label">Backfill and late data</p><p class="note">GitHub history was rebuilt back to Nov 1 in 6-hour chunks. GitHub’s search index lags, so each run re-queried the last 3 hours and overwrote them. Sources that rescale their whole window replace it; the rest merge by timestamp.</p></article>
     </div>
     <p class="section-sub verdict-method">How the verdicts were scored: launch day is Thursday Nov 19 in US Eastern time. “Normal” is the average at the same hour on pre-launch days of the same type (weekday or weekend), Nov 1–18. Twitch, YouTube and Trending Now have no public history, so they are compared with Nov 15–17, when tracking started. These are correlations from public proxies, not proof of cause.</p>
   </section>
@@ -95,7 +95,7 @@
 
 <footer>
   <p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive. "Grand Theft Auto" is a trademark of its owner.</p>
-  <p>Data: Twitch, YouTube Data API, Valve/Steam, Google Trends, GitHub, Wikipedia, Apple App Store, TomTom, Cloudflare Radar, Yahoo Finance. Baselines = the average at the same hour on pre-launch days of the same type (weekday/weekend, US Eastern time). Search and app-rank data are proxies, not measurements.</p>
+  <p>Data: Twitch, YouTube Data API, Valve/Steam, Google Trends and Trending Now, GitHub, Cloudflare Radar, Yahoo Finance. Baselines = the average at the same hour on pre-launch days of the same type (weekday/weekend, US Eastern time). Search data are proxies, not measurements.</p>
   <p class="credit">Vibe coded by <a href="https://ignaciovi.github.io" target="_blank" rel="noopener">Nacho</a></p>
 </footer>
 
