@@ -273,3 +273,36 @@ section.has-cash { position: relative; }
 @keyframes cash-pop { to { transform: translateY(-34px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cash-pickup, .cash-spin, .cash-pop { animation: none; } }
 main section, .busted { scroll-margin-top: var(--bar-h, 56px); }
+
+/* ---------- verdict ---------- */
+.verdict-lead { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 760px; margin: 10px 0 20px; }
+.verdict-lead strong { color: var(--ink); }
+.verdict-card .value { margin: 4px 0 0; }
+.verdict-card .label { margin-top: 2px; }
+.verdict-tag {
+  display: inline-block; margin: 0 0 10px; padding: 3px 10px 2px; font: 400 15px/1.2 var(--display);
+  text-transform: uppercase; letter-spacing: .04em; color: #1a0716; transform: skewX(-12deg);
+}
+.verdict-tag.yes { background: var(--neon-teal); }
+.verdict-tag.no { background: var(--neon-pink); }
+.verdict-tag.mixed { background: var(--neon-orange); }
+.verdict-method { font-size: 13px; margin-top: 14px; }
+
+/* ---------- how it's built ---------- */
+.pipeline { list-style: none; counter-reset: step; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .pipeline { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.pipeline li {
+  counter-increment: step; position: relative; padding: 14px; border: 1px solid var(--hair);
+  border-radius: var(--radius); background: var(--surface); font-size: 13px; color: var(--muted);
+}
+.pipeline li::before { content: counter(step); display: block; font: 400 26px/1 var(--display); color: var(--neon-orange); margin-bottom: 6px; }
+.pipeline b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 4px; }
+@media (min-width: 900px) {
+  .pipeline li:not(:last-child)::after {
+    content: "→"; position: absolute; right: -11px; top: 18px; color: var(--neon-teal); font-weight: 700;
+  }
+}
+.pipeline code { font-size: 12px; color: var(--ink-2); }
+.build-link { margin: 18px 0 0; }
+.build-link a { color: var(--neon-teal); font-weight: 600; text-decoration: none; }
+.build-link a:hover { text-decoration: underline; }

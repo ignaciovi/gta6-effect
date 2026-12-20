@@ -5,8 +5,9 @@ const HOUR = 3600e3, DAY = 24 * HOUR;
 const C = { pink: "#f0428c", cyan: "#1aa5b8", orange: "#d9771f", base: "#8a7a9e", grid: "#34244b", surface: "#1c1030" };
 
 let CHART_W = 360;
-let DATA = {}, LAUNCH = Date.parse("2026-11-19T05:00:00Z"), RANGE_DAYS = 3;
-try { const r = localStorage.getItem("range"); if (r != null && Number.isFinite(+r)) RANGE_DAYS = +r; } catch { /* storage unavailable */ }
+let DATA = {}, LAUNCH = Date.parse("2026-11-19T05:00:00Z");
+// Archived page: the only range is "Since Nov 1st" (the 24h/3d/7d buttons were removed).
+const RANGE_DAYS = 0;
 // RANGE_DAYS = 0 means "Since Nov 1st '26": everything from the start of the
 // backfilled history (HISTORY_START in collector/config.py).
 const HISTORY_START = Date.parse("2026-11-01T00:00:00Z");
@@ -156,9 +157,12 @@ function lineChart({ main, name, color = C.pink, showBaseline = true, yFmt = com
   const base = showBaseline ? pts.map(([t]) => [t, bf(t)]).filter(p => p[1] != null) : [];
   const oth = others.map(o => ({ ...o, pts: inRange(o.pts, sessions) }));
   const ys = pts.map(p => p[1]).concat(base.map(p => p[1]), ctx.map(p => p[1]), ...oth.map(o => o.pts.map(p => p[1])));
-  let lo = Math.min(...ys), hi = Math.max(...ys);
+  // a loop, not Math.min(...ys): long series (Steam has 100k+ points) overflow the call stack
+  let yMin = Infinity, yMax = -Infinity;
+  for (const y of ys) { if (y < yMin) yMin = y; if (y > yMax) yMax = y; }
+  let lo = yMin, hi = yMax;
   const pad = (hi - lo) * 0.1 || Math.abs(hi) * 0.1 || 1; lo -= pad; hi += pad;
-  if (lo < 0 && Math.min(...ys) >= 0) lo = 0;
+  if (lo < 0 && yMin >= 0) lo = 0;
   const x1 = Math.max(tNow, pts[pts.length - 1][0]);
   // sessions: space points by trading time (closed hours collapsed); otherwise by clock time
   const firstIdx = t => { const i = pts.findIndex(p => p[0] >= t); return i < 0 ? pts.length - 1 : i; };
@@ -238,7 +242,7 @@ function lineChart({ main, name, color = C.pink, showBaseline = true, yFmt = com
 
   if (zoomed) {
     const span = (tNow - pts[0][0]) / HOUR;
-    svg.dataset.zoomNote = `Showing all ${span < 48 ? Math.max(1, Math.round(span)) + "h" : Math.round(span / 24) + " days"} tracked so far: the selected range isn't reached yet.`;
+    svg.dataset.zoomNote = `Showing all ${span < 48 ? Math.max(1, Math.round(span)) + "h" : Math.round(span / 24) + " days"} tracked: the selected range was never reached.`;
   }
   // hover layer
   const cross = svgEl("line", { y1: M.t, y2: H - M.b, stroke: "#d9c8e3", "stroke-width": 1, "vector-effect": "non-scaling-stroke", visibility: "hidden" });
@@ -375,7 +379,7 @@ function card({ icon, title, headline, pts, fmt = compact, sense = 1, note, wide
   }
   if (extra) c.append(extra);
   if (note) c.append(el("p", { class: "note" }, note));
-  if (stale) c.append(el("p", { class: "note since" }, `Last updated ${fmtTime(p[0])}.`));
+  if (stale) c.append(el("p", { class: "note since" }, `Last value: ${fmtTime(p[0])}.`));
   const first = pts?.[0]?.[0];
   if (snapshot && chart && first && now() - first < Math.min(RANGE_DAYS || 3, 3) * DAY)
     c.append(el("p", { class: "note since" }, `No public archive exists for this metric: tracking since ${fmtTime(first)}, so history builds up from here.`));
@@ -392,10 +396,10 @@ function list(items) {
 function renderAttention() {
   const sec = $("#sec-attention"); sec.replaceChildren();
   const tw = DATA.twitch, yt = DATA.youtube, tr = DATA.trending;
-  sec.append(card({ icon: "twitch", snapshot: true, title: "Top 100 Twitch streams about GTA VI", headline: "{v} of the top 100 Twitch streams are about GTA VI", pts: continuous(series("twitch", "global_stream_share")), fmt: v => pct(v, 0),
+  sec.append(card({ icon: "twitch", snapshot: true, title: "Top 100 Twitch streams about GTA VI", headline: "{v} of the top 100 Twitch streams were about GTA VI when tracking ended", pts: continuous(series("twitch", "global_stream_share")), fmt: v => pct(v, 0),
     name: "% of top 100 live streams", showBaseline: false,
     note: `The 100 most-watched live streams worldwide whose game or title is GTA VI.` }));
-  sec.append(card({ icon: "twitch", snapshot: true, title: "Share of Twitch viewers watching GTA VI", headline: "{v} of top-100 Twitch viewers are watching something related to GTA VI", pts: continuous(series("twitch", "global_viewer_share")), fmt: v => pct(v, 1),
+  sec.append(card({ icon: "twitch", snapshot: true, title: "Share of Twitch viewers watching GTA VI", headline: "{v} of top-100 Twitch viewers were watching something related to GTA VI when tracking ended", pts: continuous(series("twitch", "global_viewer_share")), fmt: v => pct(v, 1),
     name: "% of top-100 viewers", color: C.cyan, showBaseline: false,
     extra: tw?.meta?.top_gta6_streams_global?.length ? list(tw.meta.top_gta6_streams_global.map(s => [(s.playing ? "🎮 " : "💬 ") + s.user, compact(s.viewers), "viewers"])) : null,
     note: "🎮 playing GTA VI · 💬 mentions it in the title." }));
@@ -407,16 +411,16 @@ function renderAttention() {
 
   const slots = tr?.meta?.slots || 100, nowHits = latest(series("trending", "world_gta6_items"), 8)?.[1];
   const items = tr?.meta?.gta6_items || [];
-  sec.append(card({ icon: "google", snapshot: true, title: "GTA VI in Google Trending Now (10 countries)", headline: "{v} trending Google searches in 10 countries are about GTA VI", pts: continuous(series("trending", "world_slot_share")), fmt: v => pct(v, 0),
+  sec.append(card({ icon: "google", snapshot: true, title: "GTA VI in Google Trending Now (10 countries)", headline: "{v} trending Google searches in 10 countries were about GTA VI when tracking ended", pts: continuous(series("trending", "world_slot_share")), fmt: v => pct(v, 0),
     name: "% of trending slots", color: C.orange, showBaseline: false, step: true,
     valueText: nowHits != null ? `${nowHits} of ${slots}` : undefined,
-    extra: items.length ? list(items.slice(0, 6).map(i => ["🎮 " + i.title, compact(i.traffic) + "+", i.geo])) : (tr ? el("p", { class: "note" }, "No GTA VI searches in any country's top 10 right now.") : null),
+    extra: items.length ? list(items.slice(0, 6).map(i => ["🎮 " + i.title, compact(i.traffic) + "+", i.geo])) : (tr ? el("p", { class: "note" }, "No GTA VI searches were in any country's top 10 when tracking ended.") : null),
     note: `Top-10 trending searches in ${(tr?.meta?.geos || []).join(", ")}: ${slots} slots in total.` }));
 
   const per = yt?.meta?.per_region || {};
   const regionRow = Object.entries(per).sort((a, b) => b[1] - a[1]).map(([r, v]) => `${r} ${v.toFixed(0)}%`).join(" · ");
   const gaming = latest(series("youtube", "world_gaming_share"), 8)?.[1];
-  sec.append(card({ icon: "youtube", snapshot: true, title: "Most-popular YouTube videos about GTA VI (10 countries)", headline: "{v} of the most-popular YouTube videos are about GTA VI", pts: continuous(series("youtube", "world_top100_share")), fmt: v => pct(v, 1),
+  sec.append(card({ icon: "youtube", snapshot: true, title: "Most-popular YouTube videos about GTA VI (10 countries)", headline: "{v} of the most-popular YouTube videos were about GTA VI when tracking ended", pts: continuous(series("youtube", "world_top100_share")), fmt: v => pct(v, 1),
     name: "% of top-100 videos (avg)", showBaseline: false,
     extra: yt?.meta?.top_gta6_videos?.length ? list(yt.meta.top_gta6_videos.slice(0, 5).map(v => [v.title, "", v.regions.join(" ")])) : null,
     note: [regionRow && `By country: ${regionRow}.`, gaming != null && `Gaming category: ${pct(gaming, 1)}.`].filter(Boolean).join(" ") || null }));
@@ -424,23 +428,23 @@ function renderAttention() {
 
 function renderWork() {
   const sec = $("#sec-work"); sec.replaceChildren();
-  sec.append(card({ title: "GitHub pull requests opened / hour", headline: "{v} GitHub pull requests opened in the last hour", pts: series("github", "prs_per_hour"), sense: -1, name: "PRs per hour", step: true, maxAgeH: 4,
+  sec.append(card({ title: "GitHub pull requests opened / hour", headline: "{v} GitHub pull requests were opened in the final hour tracked", pts: series("github", "prs_per_hour"), sense: -1, name: "PRs per hour", step: true, maxAgeH: 4,
     note: "A pull request is a developer submitting a piece of finished code on GitHub, where most of the world’s software is built. Fewer per hour means less code being shipped." }));
   // Wikipedia edits are still collected (data/wikiedits.json) but hidden from the page.
   const sickTerms = ["call in sick", "sick day"];
   const sick = sumSeries(sickTerms.map(k => series("trends", `sick:${k}`)));
   const sickAll = stitchEarly(sick, sumSeries(sickTerms.map(k => series("trends", `sick:${k}:early`))));
-  sec.append(card({ title: "US searches: “call in sick” + “sick day”", headline: "Searches for calling in sick are {v} normal for this time of day", relative: true, pts: sickAll, sense: 1, name: "Searches", color: C.orange, maxAgeH: 4,
+  sec.append(card({ title: "US searches: “call in sick” + “sick day”", headline: "Searches for calling in sick were {v} normal in the final hour tracked", relative: true, pts: sickAll, sense: 1, name: "Searches", color: C.orange, maxAgeH: 4,
     note: "Compared with the same hour on normal days (weekday vs weekday). Google Trends only gives relative interest, not search counts. Older weeks are stitched from overlapping 7-day windows, so their scale is approximate." }));
   // Commuting and internet use (formerly "Roads & wires")
   // Freeway congestion (TomTom) is still collected (data/tomtom.json) but hidden for now.
-  sec.append(card({ title: "US internet traffic (Cloudflare)", headline: "US internet traffic is at {v} of its range since Nov 1", pts: series("radar", "us_netflows"), sense: 1, fmt: v => pct(v * 100, 0), name: "Traffic (normalised)", color: C.cyan, maxAgeH: 6,
+  sec.append(card({ title: "US internet traffic (Cloudflare)", headline: "US internet traffic ended at {v} of its November range", pts: series("radar", "us_netflows"), sense: 1, fmt: v => pct(v * 100, 0), name: "Traffic (normalised)", color: C.cyan, maxAgeH: 6,
     note: "Normalised volume of US network traffic." }));
   // Food searches (formerly the "Food delivery" section)
   const terms = DATA.trends?.meta?.batches?.food || ["food near me", "pizza near me", "delivery near me"];
   const food = sumSeries(terms.map(k => series("trends", `food:${k}`)));
   const foodAll = stitchEarly(food, sumSeries(terms.map(k => series("trends", `food:${k}:early`))));
-  sec.append(card({ headline: "Searches for food are {v} normal for this time of day", relative: true, title: "US ordering-intent searches", pts: foodAll, sense: 1, name: "Searches", color: C.orange, maxAgeH: 4,
+  sec.append(card({ headline: "Searches for food were {v} normal in the final hour tracked", relative: true, title: "US ordering-intent searches", pts: foodAll, sense: 1, name: "Searches", color: C.orange, maxAgeH: 4,
     note: `Google Trends for ${terms.map(t => `\u201c${t}\u201d`).join(", ")}: what people type when they're about to order. Compared with the same hour on normal days; Google gives relative interest only, not counts.` }));
   // Delivery-app App Store ranks (data/appstore.json) are still collected but hidden for now.
 }
@@ -471,10 +475,10 @@ function rollUp(node, target, fmt, key) {
 
 function renderPlayers() {
   const sec = $("#sec-players"); sec.replaceChildren();
-  sec.append(card({ title: "Steam users online (global)", headline: "{v} people are online on Steam: does PC gaming dip as players switch to consoles?", pts: series("steam", "logged_in"), sense: -1, name: "Logged in",
+  sec.append(card({ title: "Steam users online (global)", headline: "{v} people were online on Steam when tracking ended. Did PC gaming dip as players switched to consoles?", pts: series("steam", "logged_in"), sense: -1, name: "Logged in",
     note: "If players switch to their PS5 or Xbox, Steam should dip." }));
-  sec.append(card({ title: "GTA V players on Steam", headline: "{v} people are still playing GTA V on Steam", pts: series("steam", "gtav_players"), sense: -1, name: "Concurrent players", color: C.cyan,
-    note: "Does the old game empty out?" }));
+  sec.append(card({ title: "GTA V players on Steam", headline: "{v} people were still playing GTA V on Steam when tracking ended", pts: series("steam", "gtav_players"), sense: -1, name: "Concurrent players", color: C.cyan,
+    note: "Did the old game empty out? It didn’t: see the verdict above." }));
 }
 
 function renderMarket() {
@@ -485,7 +489,7 @@ function renderMarket() {
     ["MSFT", "Microsoft (MSFT)", C.orange, "Xbox maker; gaming is a small slice of its business."],
   ];
   for (const [sym, title, color, blurb] of stocks) {
-    sec.append(card({ title, headline: `${title.split(" (")[0]} shares at {v}`, cash: sym, pts: series("stocks", `${sym}:price`), fmt: money, showBaseline: false, maxAgeH: 96, name: "Share price (USD)", color, sessions: true,
+    sec.append(card({ title, headline: `${title.split(" (")[0]} shares closed November at {v}`, cash: sym, pts: series("stocks", `${sym}:price`), fmt: money, showBaseline: false, maxAgeH: 96, name: "Share price (USD)", color, sessions: true,
       note: `${blurb} Trading hours only; nights and weekends are collapsed.` }));
   }
 }
@@ -539,11 +543,6 @@ async function load() {
 function initRange() {
   const btns = [...document.querySelectorAll("#range button")];
   const sync = () => btns.forEach(b => b.setAttribute("aria-checked", String(+b.dataset.days === RANGE_DAYS)));
-  btns.forEach(b => b.addEventListener("click", () => {
-    RANGE_DAYS = +b.dataset.days; sync();
-    try { localStorage.setItem("range", RANGE_DAYS); } catch { /* ignore */ }
-    renderAll();
-  }));
   sync();
 }
 
@@ -574,8 +573,8 @@ load();
 // Original artwork in the open-world-radar style, not a copy of any game's map or HUD.
 function initRadar() {
   const targets = [...document.querySelectorAll("main section"), document.querySelector(".busted")].filter(Boolean);
-  const kinds = ["work", "tv", "pad", "cash", "cops"];
-  const names = ["Productivity", "Attention share", "Players", "Money", "Busted"];
+  const kinds = ["verdict", "work", "tv", "pad", "cash", "build", "cops"];
+  const names = ["The verdict", "Productivity", "Attention share", "Players", "Money", "How it’s built", "Busted"];
   targets.forEach((t, i) => { if (!t.id) t.id = "s-" + names[i].toLowerCase().replace(/\W+/g, "-"); });
   const S = (tag, a, ...kids) => { const n = svgEl(tag, a); kids.forEach(k => n.append(k)); return n; };
   const svg = S("svg", { viewBox: "0 0 100 100", class: "radar-svg" });
@@ -602,6 +601,8 @@ function initRadar() {
     tv: () => [S("rect", { x: -2.6, y: -1.6, width: 5.2, height: 3.6, rx: .6, fill: "#3fd0e0" }), S("path", { d: "M-1.2 -1.6 l-1 -1.3 M1.2 -1.6 l1 -1.3", stroke: "#3fd0e0", "stroke-width": .6 })],
     pad: () => [S("rect", { x: -2.8, y: -1.4, width: 5.6, height: 2.9, rx: 1.4, fill: "#ff6aa8" }), S("circle", { cx: -1.3, cy: 0, r: .5, fill: "#12081f" }), S("circle", { cx: 1.3, cy: 0, r: .5, fill: "#12081f" })],
     cash: () => { const t = S("text", { x: 0, y: 2.2, "text-anchor": "middle", class: "radar-cash" }); t.textContent = "$"; return [t]; },
+    verdict: () => [S("path", { d: "M-2.2 .1 l1.5 1.6 3-3.3", fill: "none", stroke: "#3ff0dc", "stroke-width": 1, "stroke-linecap": "round", "stroke-linejoin": "round" })],
+    build: () => [S("path", { d: "M-1 -2 l-1.8 2 1.8 2 M1 -2 l1.8 2 -1.8 2", fill: "none", stroke: "#ffa24a", "stroke-width": .8, "stroke-linecap": "round", "stroke-linejoin": "round" })],
     cops: () => [S("path", { d: "M0 -3 l.9 2 2.1.2 -1.6 1.4 .5 2.1 -1.9 -1.1 -1.9 1.1 .5 -2.1 -1.6 -1.4 2.1 -.2z", class: "radar-cops" })],
   };
   const blips = targets.map((t, i) => {
