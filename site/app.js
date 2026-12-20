@@ -492,10 +492,8 @@ function renderMarket() {
 
 // ---------- hero ----------
 function renderClock() {
-  const d = LAUNCH - now(), a = Math.abs(d);
-  const days = Math.floor(a / DAY), h = Math.floor(a % DAY / HOUR), m = Math.floor(a % HOUR / 60e3), s = Math.floor(a % 60e3 / 1e3);
-  $("#clock-label").textContent = d > 0 ? "Launch countdown" : "Tracking stopped at";
-  $("#clock").textContent = (d > 0 ? "" : "T+ ") + (days ? `${days}d ` : "") + `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+  $("#clock-label").textContent = "Tracking stopped";
+  $("#clock").textContent = "Dec 1st 2026";
   $("#launch-local").textContent = "Launch: " + new Date(LAUNCH).toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 }
 
